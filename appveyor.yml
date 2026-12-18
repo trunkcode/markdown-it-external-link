@@ -8,8 +8,8 @@ branches:
 environment:
   matrix:
     # node.js
-    - nodejs_version: "16"
-    - nodejs_version: "18"
+    - nodejs_version: "22"
+    - nodejs_version: "24"
     - nodejs_version: ""
 
 install:
