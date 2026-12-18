@@ -1,0 +1,19 @@
+{
+	"name": "markdown-it-external-link",
+	"platform": "npm",
+	"description": "markdown-it plugin that adds target and rel attributes to external links.",
+	"accent": "#60A5FA",
+	"author": {
+		"name": "TrunkCode",
+		"url": "https://www.trunkcode.com/"
+	},
+	"homepage": "https://www.npmjs.com/package/markdown-it-external-link",
+	"topics": [
+		"external-links",
+		"markdown",
+		"markdown-it",
+		"markdown-it-plugin",
+		"npm-package"
+	],
+	"license": "MIT"
+}
