@@ -1,10 +1,10 @@
-# markdown-it-external-link
+![markdown-it-external-link](https://raw.githubusercontent.com/trunkcode/markdown-it-external-link/main/.github/assets/banner.png)
+
+markdown-it plugin that adds target and rel attributes to external links.
 
 [![NPM version][npm-image]][npm-url]
 [![Downloads][downloads-image]][npm-url]
 [![AppVeyor Build Status][appveyor-image]][appveyor-url]
-
-[markdown-it](https://www.npmjs.com/package/markdown-it) plugin that adds `target` and `rel` attributes on external links.
 
 ## Install
 
