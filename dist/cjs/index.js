@@ -3,8 +3,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.default = markdownitExternalLink;
 const detect_external_link_1 = __importDefault(require("detect-external-link"));
-function markdownitExternalLink(md, userConfig) {
+function markdownitExternalLink(md, userConfig = {}) {
     const defaultConfig = {
         hosts: [],
         rel: 'noopener',
@@ -14,6 +15,8 @@ function markdownitExternalLink(md, userConfig) {
         return self.renderToken(tokens, idx, options);
     };
     const finalConfig = Object.assign({}, defaultConfig, userConfig);
+    const rel = finalConfig.rel ?? 'noopener';
+    const target = finalConfig.target ?? '_blank';
     md.renderer.rules.link_open = function (tokens, idx, options, env, self) {
         if (tokens[idx] && tokens[idx].attrs) {
             const linkIndex = tokens[idx].attrIndex('href');
@@ -22,16 +25,16 @@ function markdownitExternalLink(md, userConfig) {
                     const relIndex = tokens[idx].attrIndex('rel');
                     const targetIndex = tokens[idx].attrIndex('target');
                     if (targetIndex < 0) {
-                        tokens[idx].attrPush(['target', finalConfig.target]);
+                        tokens[idx].attrPush(['target', target]);
                     }
                     else {
-                        tokens[idx].attrs[targetIndex][1] = finalConfig.target;
+                        tokens[idx].attrs[targetIndex][1] = target;
                     }
                     if (relIndex < 0) {
-                        tokens[idx].attrPush(['rel', finalConfig.rel]);
+                        tokens[idx].attrPush(['rel', rel]);
                     }
                     else {
-                        tokens[idx].attrs[relIndex][1] = finalConfig.rel;
+                        tokens[idx].attrs[relIndex][1] = rel;
                     }
                 }
             }
@@ -39,4 +42,3 @@ function markdownitExternalLink(md, userConfig) {
         return defaultOpenRender(tokens, idx, options, env, self);
     };
 }
-exports.default = markdownitExternalLink;

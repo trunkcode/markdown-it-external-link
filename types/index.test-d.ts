@@ -1,19 +1,16 @@
-'use strict';
-
+import { expectType, expectError } from 'tsd';
 import markdownit from 'markdown-it';
-import markdownitExternalLink from './index';
+import markdownitExternalLink, { configOptions } from './index';
 
-const testString = `This is an [Example](http://example.com) link, [Google](https://google.com) link, [Facebook](https://facebook.com) link, [Test Example](http://test.example.com/) link, [Test2 Example](http://test2.example.com/) link and [Relative](/docs/concept/) link.`;
+const md = markdownit();
 
-const md = new markdownit();
-const internalHosts = {
-  'hosts': [
-    'http://example.com',
-    'http://test.example.com'
-  ]
-};
+expectType<void>(markdownitExternalLink(md));
+expectType<void>(markdownitExternalLink(md, {}));
+expectType<void>(markdownitExternalLink(md, { hosts: 'example.com' }));
+expectType<void>(markdownitExternalLink(md, { hosts: ['http://example.com', '*.example.com'], rel: 'noopener', target: '_blank' }));
 
-if (internalHosts) {
-  md.use(markdownitExternalLink, internalHosts);
-  md.render(testString);
-}
+const options: configOptions = { hosts: ['http://example.com', 'http://test.example.com'] };
+md.use(markdownitExternalLink, options);
+
+expectError(markdownitExternalLink(md, { hosts: 42 }));
+expectError(markdownitExternalLink(md, { target: false }));

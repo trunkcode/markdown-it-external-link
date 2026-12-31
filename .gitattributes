@@ -6,7 +6,6 @@
 
 # Remove files for archives generated using `git archive`.
 .*                     export-ignore
-appveyor.yml           export-ignore
 eslint.config.mjs      export-ignore
 fixup                  export-ignore
 package-lock.json      export-ignore

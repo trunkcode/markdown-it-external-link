@@ -4,7 +4,7 @@ markdown-it plugin that adds target and rel attributes to external links.
 
 [![NPM version][npm-image]][npm-url]
 [![Downloads][downloads-image]][npm-url]
-[![AppVeyor Build Status][appveyor-image]][appveyor-url]
+[![CI][ci-image]][ci-url]
 
 ## Install
 
@@ -24,33 +24,42 @@ yarn add markdown-it-external-link
 
 ```javascript
 const markdownit = require('markdown-it');
-const markdownitExternalLink = require('../index').default;
+const markdownitExternalLink = require('markdown-it-external-link').default;
+
 const md = markdownit();
 
-const testString = 'This is an [Example](http://example.com) link, [Google](https://google.com) link, [Facebook](https://facebook.com) link, [Test Example](http://test.example.com/) link, [Test2 Example](http://test2.example.com/) link and [Relative](/docs/concept/) link.';
-
-// Mark http://example.com and http://test.example.com as internal domain.
 md.use(markdownitExternalLink, {
-  'hosts': [
-    'http://example.com',
-    'http://test.example.com'
-  ]
+  hosts: ['example.com', '*.example.com']
 });
 
-console.log(md.render(testString));
+console.log(md.render('An [external](https://other.com/) link and an [internal](https://example.com/) one.'));
+// <p>An <a href="https://other.com/" target="_blank" rel="noopener">external</a> link and an <a href="https://example.com/">internal</a> one.</p>
 ```
 
-## Parameters
+With ES modules:
 
-|   Attributes   |  Type  | Required |   Default  |                                    Description                                   |
-|:--------------:|:------:|:--------:|:----------:|:--------------------------------------------------------------------------------:|
-|      hosts     |  Array |    Yes   |     []     | Site hostname(s) to detect external links.                                       |
-|     target     | String |    No    |  `_blank`  | Specifies where to open the linked document.                                     |
-|       rel      | String |    No    | `noopener` | Specifies the relationship between the current document and the linked document. |
+```javascript
+import markdownit from 'markdown-it';
+import markdownitExternalLink from 'markdown-it-external-link';
+
+const md = markdownit().use(markdownitExternalLink, { hosts: ['example.com'] });
+```
+
+Relative links and links to a host in `hosts` are left as they are. `mailto:`, `tel:` and other non-web links are never changed.
+
+## Options
+
+| Option | Type | Required | Default | Description |
+|:------:|:----:|:--------:|:-------:|:------------|
+| hosts | Array or text | No | `[]` | Hosts that count as internal. Without it, every full `http` or `https` link is external. |
+| target | Text | No | `_blank` | `target` for external links. |
+| rel | Text | No | `noopener` | `rel` for external links. |
+
+Write each host with or without the protocol, port or path: `example.com`, `https://example.com/` and `example.com:8080` all mean `example.com`. `www.example.com` and `example.com` are different hosts. `*.example.com` matches every subdomain, such as `blog.example.com`, but not `example.com` itself. Links are checked with [detect-external-link](https://www.npmjs.com/package/detect-external-link).
 
 [npm-image]: https://img.shields.io/npm/v/markdown-it-external-link.svg
 [npm-url]: https://www.npmjs.com/package/markdown-it-external-link
 [downloads-image]: https://img.shields.io/npm/dm/markdown-it-external-link.svg
 
-[appveyor-url]: https://ci.appveyor.com/project/trunkcode/markdown-it-external-link
-[appveyor-image]: https://img.shields.io/appveyor/ci/trunkcode/markdown-it-external-link.svg?label=appveyor
+[ci-url]: https://github.com/trunkcode/markdown-it-external-link/actions/workflows/ci.yml
+[ci-image]: https://github.com/trunkcode/markdown-it-external-link/actions/workflows/ci.yml/badge.svg

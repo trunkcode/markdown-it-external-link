@@ -1,7 +1,7 @@
 {
   "name": "markdown-it-external-link",
   "description": "markdown-it plugin that adds `target` and `rel` attributes on external links.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "exports": {
     ".": {
       "import": "./dist/esm/index.js",
@@ -21,20 +21,23 @@
     "build": "rm -rf dist/* && tsc -p tsconfig-esm.json && tsc -p tsconfig-cjs.json && bash fixup",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "test": "npm run test:link && npm run test:tsd",
-    "test:link": "mocha test/link.js",
-    "test:tsd": "npx tsd"
+    "pretest": "npm run build",
+    "test": "node --test test/link.js",
+    "test:types": "tsd"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/trunkcode/markdown-it-external-link.git"
+    "url": "git+https://github.com/trunkcode/markdown-it-external-link.git"
   },
   "keywords": [
     "markdown-it",
     "plugin",
     "external-link"
   ],
-  "author": "TrunkCode <support@trunkcode.com>",
+  "author": {
+    "name": "TrunkCode",
+    "url": "https://www.trunkcode.com/"
+  },
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/trunkcode/markdown-it-external-link/issues"
@@ -42,7 +45,7 @@
   "homepage": "https://github.com/trunkcode/markdown-it-external-link#readme",
   "runkitExampleFilename": "runkitExample.js",
   "dependencies": {
-    "detect-external-link": "2.0.1"
+    "detect-external-link": "^2.1.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -50,9 +53,14 @@
     "@types/node": "20.19.43",
     "eslint": "10.17.0",
     "markdown-it": "14.3.4",
-    "mocha": "12.0.3",
     "tsd": "0.33.0",
     "typescript": "5.9.3",
     "typescript-eslint": "8.76.0"
+  },
+  "tsd": {
+    "directory": "types"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }
