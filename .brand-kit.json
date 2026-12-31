@@ -2,6 +2,7 @@
 	"name": "markdown-it-external-link",
 	"platform": "npm",
 	"description": "markdown-it plugin that adds target and rel attributes to external links.",
+	"tagline": "Open external links in a new tab with markdown-it",
 	"accent": "#60A5FA",
 	"author": {
 		"name": "TrunkCode",

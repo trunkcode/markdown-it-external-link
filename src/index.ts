@@ -1,8 +1,8 @@
-import * as types from '../types/index.d';
+import type * as types from '../types/index.d';
 import detectExternalLink from 'detect-external-link';
 import markdownit from 'markdown-it';
 
-export default function markdownitExternalLink (md: markdownit, userConfig: types.configOptions): void {
+export default function markdownitExternalLink (md: markdownit, userConfig: types.configOptions = {}): void {
   const defaultConfig: types.configOptions = {
     hosts: [],
     rel: 'noopener',
@@ -15,6 +15,8 @@ export default function markdownitExternalLink (md: markdownit, userConfig: type
   };
 
   const finalConfig: types.configOptions = Object.assign({}, defaultConfig, userConfig);
+  const rel = finalConfig.rel ?? 'noopener';
+  const target = finalConfig.target ?? '_blank';
 
   md.renderer.rules.link_open = function (tokens, idx, options, env, self) {
     if (tokens[idx] && tokens[idx].attrs) {
@@ -29,18 +31,18 @@ export default function markdownitExternalLink (md: markdownit, userConfig: type
 
           // Check `target` before adding it new one.
           if (targetIndex < 0) {
-            tokens[idx].attrPush(['target', finalConfig.target]);
+            tokens[idx].attrPush(['target', target]);
           } else {
             // @ts-ignore: Object is possibly 'null'.
-            tokens[idx].attrs[targetIndex][1] = finalConfig.target;
+            tokens[idx].attrs[targetIndex][1] = target;
           }
 
           // Check `rel` before adding it new one.
           if (relIndex < 0) {
-            tokens[idx].attrPush(['rel', finalConfig.rel]);
+            tokens[idx].attrPush(['rel', rel]);
           } else {
             // @ts-ignore: Object is possibly 'null'.
-            tokens[idx].attrs[relIndex][1] = finalConfig.rel;
+            tokens[idx].attrs[relIndex][1] = rel;
           }
         }
       }

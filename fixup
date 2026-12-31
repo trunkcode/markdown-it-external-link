@@ -15,5 +15,5 @@ cat >dist/esm/package.json <<!EOF
 }
 !EOF
 
-find types -name '*d.ts' -exec cp {} dist/esm \;
-find types -name '*d.ts' -exec cp {} dist/cjs \;
+cp types/index.d.ts dist/esm/
+cp types/index.d.ts dist/cjs/
