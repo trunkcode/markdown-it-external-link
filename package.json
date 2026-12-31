@@ -42,7 +42,7 @@
   "bugs": {
     "url": "https://github.com/trunkcode/markdown-it-external-link/issues"
   },
-  "homepage": "https://github.com/trunkcode/markdown-it-external-link#readme",
+  "homepage": "https://www.trunkcode.com/products/markdown-it-external-link/",
   "runkitExampleFilename": "runkitExample.js",
   "dependencies": {
     "detect-external-link": "^2.1.0"
