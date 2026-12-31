@@ -55,7 +55,7 @@
     "markdown-it": "14.3.4",
     "tsd": "0.33.0",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.77.0"
   },
   "tsd": {
     "directory": "types"
